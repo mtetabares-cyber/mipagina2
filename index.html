@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- saved from url=(0271)https://paiwebws.paiweb.gov.co:8084/VerificarCarne/?id=6tclR4DbeZDuBCBlVvuVbBHrrfQP||9uJMTxg1+bu7skmiMglf4s5bXXpVQiqcc2xwYnDXYm|YLIilPaT6dJRto6rYJC32KtJ5SUgaRInFbK|86Dpg+nF08TiI1x6sLmYJ+jMBKmyR89NxdyhGUqMBLvp9Y+eTmtDJRUz9p83+YNXhtlYl9RWgSZTRcYdee|lYZQDmGQCNTlDkJe8n0|jA== -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="origin-trial" content="A7vZI3v+Gz7JfuRolKNM4Aff6zaGuT7X0mf3wtoZTnKv6497cVMnhy03KDqX7kBz/q/iidW7srW31oQbBt4VhgoAAACUeyJvcmlnaW4iOiJodHRwczovL3d3dy5nb29nbGUuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZSwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ==">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de carné</title>
+	<link rel="icon" href="https://paiwebws.paiweb.gov.co:8084/VerificarCarne/Escudo.png" type="image/x-icon">
+    <script type="text/javascript" async="" charset="utf-8" src="./Verificación de carné_files/recaptcha__es.js.descarga" crossorigin="anonymous" integrity="sha384-sQsLaEn740ZTm7FhHOzhodlbdznRkF36YHR/9VmC6O5iEalrtAzsXC9wKWDt8bcX"></script><script src="./Verificación de carné_files/api.js.descarga" async="" defer=""></script>
+    <script src="./Verificación de carné_files/jquery-3.6.0.min.js.descarga"></script>
+	
+	<!-- CSS -->
+    <!-- css bootstrap -->
+    <link href="./Verificación de carné_files/bootstrap.min.css" rel="stylesheet">
+
+    <!-- css gov.co -->
+    <link href="./Verificación de carné_files/styles-gov.css" rel="stylesheet">
+    <link href="./Verificación de carné_files/cdn.min.css" rel="stylesheet">
+    <!-- css personalizados CESC -->
+    <link href="./Verificación de carné_files/styles-cesc.css" rel="stylesheet">
+    <link href="./Verificación de carné_files/site.css" rel="stylesheet">
+    
+    <script src="./Verificación de carné_files/jquery.min.js.descarga"></script>
+	
+    <!-- Bootstrap selects -->
+    <link href="./Verificación de carné_files/bootstrap-select.min.css" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="./Verificación de carné_files/estilos.css">
+<style>
+  .imageye-selected {
+    outline: 2px solid black !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+  }
+</style></head>
+<body>
+	<header>
+        <nav b-dazaf3rpcu="" class="navbar navbar-expand-lg navbar-govco navbar-expanded sticky-top" id="govco-header">
+            <div b-dazaf3rpcu="" class="container">
+                <div b-dazaf3rpcu="" class="navbar-logo float-left">
+                    <a b-dazaf3rpcu="" class="navbar-brand" href="https://www.gov.co/" target="_blank" title="Ir al portal GOV.CO">
+                        <img src="./Verificación de carné_files/logo-gov-co.svg" height="30" alt="Logo Gobierno de Colombia">
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+		<nav class="navbar navbar-expand-lg navbar-light bg-light "> 
+          <div class="container pt-3 pb-3">  
+              <div class="collapse navbar-collapse">
+                  <ul class="navbar-nav mr-auto">
+                      <li class="nav-item servicio-li">
+                            <img src="./Verificación de carné_files/Logo-MinSalud.png" style=" width:50%; " alt="Logo minsalud">
+                      </li>   
+                  </ul> 
+		  <!-- 
+                  <ul class="navbar-nav ml-auto"> 
+                      <li class="nav-item servicio-li">
+							<img 
+                            src="images/Escudo-Ministerio-de-salud.png" 
+                            style=" width:90%; " alt="Min Salud y Protección social"/>
+                      </li>
+                  </ul>  -->
+              </div>
+          </div>
+    </nav>
+    </header>
+	
+	<div id="spinner" class="spinner-container" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+	<div style="display: flex; justify-content: center;">
+		<div id="captcha-div" style="border: 3px solid rgb(0, 0, 0); width: 721px; height: 357px; box-sizing: border-box; border-radius: 41px; display: none; justify-content: center; align-items: center; text-align: center; margin-top: 20px;">		   
+			<form id="captcha-form" style="margin-top: 10px; display: flex; justify-content: center;">			
+				<div style="justify-content: center; ">
+					<h3 style="font: normal normal 800 26px/34px; width: 434px Montserrat; letter-spacing: 0px; color: #004884; opacity: 1; width: 501px;">
+						Validación de autenticidad de carné de vacunación del MSPS
+					</h3>
+					<div class="g-recaptcha" data-sitekey="6Le-oLUZAAAAAMM3xm92F9i-baFH8p-nkFbHrW9f" data-callback="enableSubmit" style="display: flex; justify-content: center;"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" width="304" height="78" role="presentation" name="a-xn9aq49tabxx" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="./Verificación de carné_files/anchor.html"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;" src="./Verificación de carné_files/saved_resource(1).html"></iframe></div>
+					<div style="margin-left: 30px;">
+					</div>
+					<div style="align-items: center; margin-top: 20px;">
+						<input type="submit" id="submit-button" value="Verificar" class="btn btn-round btn-high mx-0" disabled="">
+					</div>    
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div style="display: flex; justify-content: center; margin-top: 20px">
+		<div id="titulo-container" style="display: flex; justify-content: center; margin-top: 20px" class="verde">EL MINISTERIO DE SALUD Y PROTECCION SOCIAL DE COLOMBIA CONFIRMA LA VERACIDAD del CERTIFICADO generado con ID: 1233552e-d8af-4c1b-b3ec-f53390061028 el día 22/08/2025, a nombre de TAT***** JIM*****, con identificación No. CC 100*****, con la siguiente relación de biológicos: </div>
+	</div>
+
+	<!-- 
+	<div class="container" style="display: flex; justify-content: center; margin-top: 20px">	
+		<embed id="pdfEmbed" src="" type="image/png" hidden= "true"/>
+		<div id="comp-over"></div>
+	</div> -->
+	<div id="cont" class="container" style="display: flex; justify-content: center; margin-top: 20px"><table style="border: 2px solid"><thead style="border: 1px solid; color: #0D684B; background-color: #CDE6DF"><tr style="border: 1px solid"><th style="border: 1px solid; text-align: center"><b>BIOLÓGICO</b></th><th style="border: 1px solid; text-align: center"><b>No.DOSIS</b></th><th style="border: 1px solid; text-align: center"><b>FECHA DE APLICACIÓN</b></th></tr></thead><tbody><tr style="border: 1px solid"><td style="border: 1px solid">COVID ASTRAZENECA</td><td style="border: 1px solid; text-align: center">Unica</td><td style="border: 1px solid; text-align: center">12/03/2024</td></tr><tr style="border: 1px solid"><td style="border: 1px solid">INFLUENZA TRIVALENTE ADULTOS</td><td style="border: 1px solid; text-align: center">Anual</td><td style="border: 1px solid; text-align: center">23/05/2024</td></tr><tr style="border: 1px solid"><td style="border: 1px solid">TdaP Acelular Gestante</td><td style="border: 1px solid; text-align: center">Anual</td><td style="border: 1px solid; text-align: center">06/06/2024</td></tr></tbody></table></div>
+		
+	<script src="./Verificación de carné_files/scriptenc.js.descarga"></script>
+	
+	<!-- Inicio Footer -->
+    <footer b-dazaf3rpcu="" class="gov-co-footer" style="margin-top: 50px">
+        <div b-dazaf3rpcu="" class="gov-co-footer-pie footer-venta">
+            <div b-dazaf3rpcu="" class="gov-co-footer-venta">
+                <img class="img-fluid gov-co-logo-pie-mesa" src="./Verificación de carné_files/colombiaco_Mesa de trabajo 1.png">
+                <img class="img-fluid gov-co-logo-pie-blanco" src="./Verificación de carné_files/logo.svg">
+            </div>
+            <div b-dazaf3rpcu="" class="gov-co-presen-venta">
+                <div b-dazaf3rpcu="" class="container-fluid">
+                    <div b-dazaf3rpcu="" class="row">
+                        <div b-dazaf3rpcu="" class="col p-0">
+                            <h5 b-dazaf3rpcu="" class="titulo-venta">Ministerio de Salud y Protección Social</h5>
+                        </div>
+                    </div>  
+                    <div b-dazaf3rpcu="" class="row">
+                        <div b-dazaf3rpcu="" class="col p-0">
+                            <div b-dazaf3rpcu="" class="gov-detalles-venta">
+                                <p b-dazaf3rpcu="">Dirección: Carrera 13 No. 32-76 Piso 1, Bogotá D.C.</p>
+                                <p b-dazaf3rpcu="">Código Postal: 110311</p>
+                                <p b-dazaf3rpcu="">Horario de Atención: Lunes a viernes de 8:00 a.m. a 4:00 p.m.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div b-dazaf3rpcu="" class="row">
+                        <div b-dazaf3rpcu="" class="col p-0">
+                            <div b-dazaf3rpcu="" class="gov-co-social-media-venta">
+                                <a b-dazaf3rpcu="" href="https://twitter.com/MinSaludCol" title="Ir al Twiter del Ministerio de Salud" class="gov-co-link-venta" target="_blank">
+                                    <img src="./Verificación de carné_files/icono-twitter.png" alt="Twitter MinSalud"> @MinSaludCol
+                                </a>
+                                <a b-dazaf3rpcu="" href="https://instagram.com/minsaludcol/" title="Ir al Instagram del Ministerio de Salud" class="gov-co-link-venta" target="_blank">
+                                    <img src="./Verificación de carné_files/icono-instagram.png" alt="Instagram MinSalud"> @MinSaludCol
+                                </a>
+                                <a b-dazaf3rpcu="" href="https://www.facebook.com/MinSaludCol" title="Ir al Facebook del Ministerio de Salud" class="gov-co-link-venta" target="_blank">
+                                    <img src="./Verificación de carné_files/icono-facebook.png" alt="Facebook MinSalud"> @MinSaludCol
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div b-dazaf3rpcu="" class="gov-co-conta-venta">
+                <div b-dazaf3rpcu="" class="container-fluid">
+                    <div b-dazaf3rpcu="" class="row">
+                        <div b-dazaf3rpcu="" class="col p-0">
+                            <h5 b-dazaf3rpcu="" class="sub-titulo-venta">
+                                <span b-dazaf3rpcu="" class="govco-icon govco-icon-telephone size-1x"></span>
+                                Contacto
+                            </h5>
+                        </div>
+                    </div>
+                    <div b-dazaf3rpcu="" class="row">
+                        <div b-dazaf3rpcu="" class="col p-0">
+                            <div b-dazaf3rpcu="" class="gov-detalles-venta-conta">
+                                <p b-dazaf3rpcu="">Teléfono en Bogotá: (601) 3305043</p>
+                                <p b-dazaf3rpcu="">Resto del País: 018000960020</p>
+                                <p b-dazaf3rpcu="">Correo Institucional: correo@minsalud.gov.co</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Fin Footer -->
+
+
+<div style="background-color: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); box-shadow: rgba(0, 0, 0, 0.2) 2px 2px 3px; position: absolute; transition: visibility linear 0.3s, opacity 0.3s linear; opacity: 0; visibility: hidden; z-index: 2000000000; left: 0px; top: -10000px;"><div style="width: 100%; height: 100%; position: fixed; top: 0px; left: 0px; z-index: 2000000000; background-color: rgb(255, 255, 255); opacity: 0.05;"></div><div class="g-recaptcha-bubble-arrow" style="border: 11px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -11px; z-index: 2000000000;"></div><div class="g-recaptcha-bubble-arrow" style="border: 10px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -10px; z-index: 2000000000;"></div><div style="z-index: 2000000000; position: relative;"><iframe title="El reCAPTCHA caduca dentro de dos minutos" name="c-xn9aq49tabxx" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="./Verificación de carné_files/bframe.html" style="width: 100%; height: 100%;"></iframe></div></div></body></html>
